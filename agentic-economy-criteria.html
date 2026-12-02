@@ -141,6 +141,27 @@
     </div>
   </div>
 
+
+  <div class="item" style="max-width:900px;margin:16px auto;padding:24px 30px;">
+    <div style="font-size:17px;font-weight:800;color:var(--text);margin-bottom:6px;">Шкала 2.0 — 4 оси × 3 балла</div>
+    <div style="font-size:12.5px;color:var(--text-faint);margin-bottom:14px;">Убирает двойной счёт автономии и интеграции и добавляет ось, которой не было, — доверие и ответственность.</div>
+    <div style="font-size:13.5px;line-height:1.75;color:var(--text-dim);">
+      <div style="margin-bottom:10px;"><b style="color:var(--text);">A · Бизнес-модель (0–3).</b> 3 — ≥80% выручки от результата/транзакции, юнит-экономика сходится; 2 — 50–79% или outcome + подписка; 1 — частично, модель не раскрыта; 0 — подписка за места/токены.</div>
+      <div style="margin-bottom:10px;"><b style="color:var(--text);">B · Автономия (0–3).</b> 3 — модель выбирает шаг в ≥70% decision points, ≥80% сделок без человека в рамках мандата; 2 — 40–69% / 50–79%; 1 — частично, ключевые шаги за человеком; 0 — каждый шаг вручную.</div>
+      <div style="margin-bottom:10px;"><b style="color:var(--text);">C · Интеграция и верифицируемость (0–3).</b> 3 — ≥85% этапов через API/протоколы (MCP, ACP, AP2), приёмка машинная (тесты, статусы, evals); 2 — 60–84%, приёмка частично машинная; 1 — часть цифровая, приёмка субъективная; 0 — нет API, приёмка «на глаз».</div>
+      <div style="margin-bottom:10px;"><b style="color:var(--text);">D · Доверие и ответственность (0–3).</b> 3 — машиночитаемый мандат с лимитами, аудит траектории, откат, назначенный ответчик + страховка; 2 — мандат и аудит есть, нет откатa/ответчика; 1 — только логи, без мандата; 0 — ничего.</div>
+      <div style="margin-bottom:10px;"><b style="color:var(--yellow);">Data Moat — флаг 0–2, не входит в сумму.</b> 3-я ось не нужна: это устойчивость бизнеса, а не агентность. Указывается отдельно.</div>
+      <div style="margin-bottom:10px;"><b style="color:var(--text);">Вердикт:</b> 10–12 — Agentic Native · 6–9 — Transitional Copilot · 0–5 — Legacy / Wrapper.</div>
+      <div style="padding:12px 16px;border-left:3px solid #58a6ff;background:rgba(88,166,255,.06);border-radius:8px;margin-bottom:10px;">
+        <b style="color:var(--text);">Маппинг со старой шкалы:</b> К1 → A; К2 + К4 → B; К3 + К5 → C; К6 → флаг Data Moat; <b style="color:var(--text);">D — новая ось</b> (мандат, аудит, откат, ответчик).
+      </div>
+      <div style="padding:12px 16px;border-left:3px solid #bc8cff;background:rgba(188,140,255,.07);border-radius:8px;">
+        <b style="color:var(--text);">Пример пересчёта — «Госуслуги как универсальный ИИ-агент»:</b> A = 1 (пошлины, не outcome) · B = 1 (полуавтономия, подпись/нотариат) · C = 3 (идентичность, реестры, СМЭВ) · D = 1 (нет мандата и ответчика) → <b style="color:var(--text);">6 / 12</b>, Transitional Copilot; флаг моата — 2 (сильный). По старой шкале было 8 / 12: разница — двойной счёт автономии/интеграции и отсутствие оси доверия.
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text-faint);">Источники оси D: AP2 — Agent Payments Protocol (машиночитаемый мандат) · Agentic Commerce Protocol (мандат платежа) · EU AI Act, Reg. 2024/1689 (человеческий надзор).</div>
+    </div>
+  </div>
+
   <div class="item" style="max-width:900px;margin:16px auto;padding:24px 30px;">
     <div style="font-size:17px;font-weight:800;color:var(--text);margin-bottom:6px;">LLM-версия: как считать те же критерии для LLM-агентов</div>
     <div style="font-size:12.5px;color:var(--text-faint);margin-bottom:14px;">Та же логика, но с поправкой на недетерминизм модели и стоимость токенов.</div>
