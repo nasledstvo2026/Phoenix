@@ -12,16 +12,17 @@
   <a href="agentic-economy.html" class="back">← Агентная экономика</a>
   <div class="hero">
     <h1 class="page-title">Критерии соответствия</h1>
-    <div class="meta">4 главных критерия · максимум 12 баллов</div>
+    <div class="meta">Job Gate (JTBD) + 4 главных критерия · максимум 12 баллов · версия 3.1 (21.12.2026)</div>
   </div>
 
   <div class="item" style="max-width:900px;margin:0 auto 16px;padding:20px 30px;">
     <div style="font-size:14px;line-height:1.7;color:var(--text-dim);">
+      Шаг 0 — <b style="color:var(--text);">Job Gate (JTBD)</b>: PASS / FAIL, без баллов.
       Сумма: 4 критерия × 0–3 балла = <b style="color:var(--text);">0–12</b>.
       Вердикт:
       <b style="color:var(--green);">Agentic Native (10–12)</b> ·
       <b style="color:var(--yellow);">Transitional Copilot (6–9)</b> ·
-      <b style="color:var(--red);">Legacy Software (0–5)</b>
+      <b style="color:var(--red);">Legacy / Single-pass Wrapper (0–5)</b>
     </div>
   </div>
 
@@ -29,17 +30,41 @@
 
     <div class="item" style="padding:24px 30px;">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-        <span style="flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#58a6ff,#bc8cff);color:#0a0e14;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;">1</span>
-        <span style="font-size:16px;font-weight:700;color:var(--text);">Автономия: агент сам выбирает следующий шаг</span>
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#58a6ff,#bc8cff);color:#0a0e14;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;">0</span>
+        <span style="font-size:16px;font-weight:700;color:var(--text);">Job Gate (JTBD): есть ли работа, на которую нанимают агента</span>
       </div>
-      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Порог: ≥70% точек выбора — модель, ≥80% сделок без человека</div>
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Порог: PASS или FAIL — до четырёх критериев, без баллов</div>
+      <div style="font-size:13.5px;line-height:1.7;color:var(--text-dim);margin-bottom:8px;">
+        Формула: <b style="color:var(--text);">«Помоги мне [глагол + метрика + объект + обстоятельство]»</b> — сейчас это делает [текущая альтернатива, включая «ничего не делать»]; платит [кто] из [бюджет]; измеримый результат «до → после».
+      </div>
+      <div style="font-size:13.5px;line-height:1.7;color:var(--text-dim);margin-bottom:8px;">
+        <b style="color:var(--green);">PASS</b> — конкретная работа в конкретных обстоятельствах, измеримый желаемый результат, плательщик и бюджет названы → переходи к оценке по четырём критериям.
+        <b style="color:var(--red);">FAIL</b> — «удобнее/умнее/быстрее вообще», нет плательщика или бюджета, результат нельзя измерить → вердикт <b style="color:var(--text);">«No Job — решение в поиске проблемы»</b>, четыре критерия не считаются.
+      </div>
+      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «Помоги мне закрывать первичную обработку заявок на 30% быстрее» → PASS; «ИИ-помощник для всего» → FAIL.</div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text-dim);"><b style="color:var(--text);">Опора</b>
+        <div style="margin-top:6px;line-height:1.7;">
+          <div>• <a href="https://hbr.org/2016/09/know-your-customers-jobs-to-be-done" target="_blank" rel="noopener">Christensen et al. — Know Your Customers' Jobs to Be Done, HBR, 09.2016</a> <span style="color:var(--text-faint);">— работа: функциональное, социальное, эмоциональное · ✅ 200</span></div>
+          <div>• <a href="https://www.christenseninstitute.org/theory/jobs-to-be-done/" target="_blank" rel="noopener">Christensen Institute — Jobs to Be Done Theory</a> <span style="color:var(--text-faint);">— обстоятельства и силы выбора · ✅ 200</span></div>
+          <div>• Улвик — Outcome-Driven Innovation <span style="color:var(--text-faint);">— желаемый результат: глагол + метрика + объект + уточнение</span></div>
+          <div>• Моэста — Forces of Progress <span style="color:var(--text-faint);">— push, pull, anxiety, habit</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item" style="padding:24px 30px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#58a6ff,#bc8cff);color:#0a0e14;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;">1</span>
+        <span style="font-size:16px;font-weight:700;color:var(--text);">Автономия: агент сам выбирает следующий шаг и закрывает работу end-to-end</span>
+      </div>
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Порог: ≥70% точек выбора — модель, ≥80% сделок без человека в рамках мандата</div>
       <div style="font-size:13.5px;line-height:1.7;color:var(--text-dim);margin-bottom:8px;">
         <b style="color:var(--green);">3</b> — модель решает в ≥70% decision points, ≥80% сделок закрываются в рамках мандата ·
         <b style="color:var(--yellow);">2</b> — 40–69% / 50–79% ·
         <b style="color:var(--text);">1</b> — частично, ключевые шаги за человеком ·
         <b style="color:var(--red);">0</b> — каждый шаг по скрипту или вручную.
       </div>
-      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «агент сам ведёт заявку до акта» → 3; «бот подсказывает, оформляет человек» → 0.</div>
+      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «агент сам ведёт работу до акта» → 3; «бот подсказывает, оформляет человек» → 0. Оценка — по доле работы (job), закрытой end-to-end; цикл сам решает, когда повторить, когда остановиться, когда позвать человека.</div>
       <div style="margin-top:10px;font-size:12px;color:var(--text-dim);"><b style="color:var(--text);">Источники · 4</b>
         <div style="margin-top:6px;line-height:1.7;">
           <div>• <a href="https://www.bcg.com/publications/2026/the-formula-for-agentic-ai-value" target="_blank" rel="noopener">BCG — The Formula for Agentic AI Value, 30.09.2026</a> <span style="color:var(--text-faint);">— сдвиг от ассистента к исполнению · ⚠️ 403 (бот-блок)</span></div>
@@ -53,22 +78,23 @@
     <div class="item" style="padding:24px 30px;">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#58a6ff,#bc8cff);color:#0a0e14;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;">2</span>
-        <span style="font-size:16px;font-weight:700;color:var(--text);">Машинная верифицируемость: API и объективная приёмка</span>
+        <span style="font-size:16px;font-weight:700;color:var(--text);">Машинная верифицируемость: API, объективная приёмка и замкнутый цикл проверки</span>
       </div>
-      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Порог: ≥85% этапов через API, результат проверяется машиной</div>
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Порог: ≥85% этапов через API, результат проверяется машиной, цикл проверки замкнут</div>
       <div style="font-size:13.5px;line-height:1.7;color:var(--text-dim);margin-bottom:8px;">
-        <b style="color:var(--green);">3</b> — ≥85% этапов через API/протоколы, приёмка машинная (тесты, статусы, evals) ·
+        <b style="color:var(--green);">3</b> — ≥85% этапов через API/протоколы, приёмка машинная (тесты, статусы, evals), есть сигнал обратной связи для самопроверки (Reflection) и стоп-условия ·
         <b style="color:var(--yellow);">2</b> — 60–84%, приёмка частично машинная ·
         <b style="color:var(--text);">1</b> — часть цифровая, приёмка субъективная ·
         <b style="color:var(--red);">0</b> — нет API, приёмка «на глаз».
       </div>
-      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «заказ → оплата → доставка через API, приёмка по статусам» → 3; «согласование по телефону» → 0.</div>
+      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «заказ → оплата → доставка через API, приёмка по статусам, цикл сам ловит и исправляет ошибку» → 3; «согласование по телефону» → 0. Definition of done — измеримый desired outcome клиента из Job Gate.</div>
       <div style="margin-top:10px;font-size:12px;color:var(--text-dim);"><b style="color:var(--text);">Источники · 4</b>
         <div style="margin-top:6px;line-height:1.7;">
           <div>• <a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/" target="_blank" rel="noopener">Menlo Ventures — 2026: The State of Enterprise AI, 03.11.2026</a> <span style="color:var(--text-faint);">— готовность инфраструктуры · ✅ 200</span></div>
           <div>• <a href="https://modelcontextprotocol.io/specification/latest" target="_blank" rel="noopener">MCP — Specification (актуальная), 2026</a> <span style="color:var(--text-faint);">— стандарт подключения инструментов · ✅ 200</span></div>
           <div>• <a href="https://agenticcommerce.dev/" target="_blank" rel="noopener">Agentic Commerce Protocol (OpenAI/Stripe), 2025–2026</a> <span style="color:var(--text-faint);">— агент как покупатель · ✅ 200</span></div>
           <div>• <a href="https://ap2-protocol.org/" target="_blank" rel="noopener">AP2 — Agent Payments Protocol (Google), 2025–2026</a> <span style="color:var(--text-faint);">— машиночитаемый мандат платежа · ✅ 200</span></div>
+          <div>• <a href="https://www.deeplearning.ai/courses/agentic-design-patterns/" target="_blank" rel="noopener">Andrew Ng — Agentic Workflows: Reflection + Tool use</a> <span style="color:var(--text-faint);">— T2, уточнение формулировки (не отдельный критерий)</span></div>
         </div>
       </div>
     </div>
@@ -76,16 +102,16 @@
     <div class="item" style="padding:24px 30px;">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#58a6ff,#bc8cff);color:#0a0e14;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;">3</span>
-        <span style="font-size:16px;font-weight:700;color:var(--text);">Результатная экономика: платят за результат</span>
+        <span style="font-size:16px;font-weight:700;color:var(--text);">Результатная экономика: платят за результат клиента</span>
       </div>
-      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Порог: ≥80% выручки от результата/транзакции</div>
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Порог: ≥80% выручки от результата/транзакции; результат — метрика клиента, стоимость цикла учтена</div>
       <div style="font-size:13.5px;line-height:1.7;color:var(--text-dim);margin-bottom:8px;">
-        <b style="color:var(--green);">3</b> — ≥80% выручки от результата/транзакции, юнит-экономика сходится ·
+        <b style="color:var(--green);">3</b> — ≥80% выручки от результата/транзакции, юнит-экономика сходится с учётом стоимости всего цикла (test-time compute) ·
         <b style="color:var(--yellow);">2</b> — 50–79% или outcome + подписка ·
         <b style="color:var(--text);">1</b> — частично, модель не раскрыта ·
         <b style="color:var(--red);">0</b> — подписка за места или токены.
       </div>
-      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «1% с закрытой сделки» → 3; «$29 за место» → 0.</div>
+      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «1% с закрытой сделки» → 3; «$29 за место» → 0. Результат — подтверждённый desired outcome клиента (его метрика), а не метрика вендора.</div>
       <div style="margin-top:10px;font-size:12px;color:var(--text-dim);"><b style="color:var(--text);">Источники · 4</b>
         <div style="margin-top:6px;line-height:1.7;">
           <div>• <a href="https://a16z.com/you-are-not-a-model-dont-price-per-token/" target="_blank" rel="noopener">a16z — You are not a model. Don't price per token, 27.08.2026</a> <span style="color:var(--text-faint);">— цена за результат · ✅ 200</span></div>
@@ -101,14 +127,14 @@
         <span style="flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#58a6ff,#bc8cff);color:#0a0e14;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;">4</span>
         <span style="font-size:16px;font-weight:700;color:var(--text);">Доверие и ответственность: мандат, аудит, откат, ответчик</span>
       </div>
-      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Порог: есть все четыре элемента</div>
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Порог: есть все четыре элемента; доверие снимает anxiety и habit переключения</div>
       <div style="font-size:13.5px;line-height:1.7;color:var(--text-dim);margin-bottom:8px;">
-        <b style="color:var(--green);">3</b> — машиночитаемый мандат с лимитами, аудит траектории, откат, назначенный ответчик + страховка ·
+        <b style="color:var(--green);">3</b> — машиночитаемый мандат с лимитами, аудит траектории (включая итерации цикла), откат, назначенный ответчик + страховка ·
         <b style="color:var(--yellow);">2</b> — мандат и аудит есть, нет отката/ответчика ·
         <b style="color:var(--text);">1</b> — только логи, без мандата ·
         <b style="color:var(--red);">0</b> — ничего.
       </div>
-      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «агент платит в пределах лимита, лог и откат, отвечает оператор» → 3; «ИИ сам решает, спросить некого» → 0.</div>
+      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «агент платит в пределах лимита, лог и откат, отвечает оператор» → 3; «ИИ сам решает, спросить некого» → 0. Доверие — цена переключения: мандат, аудит и откат снимают тревогу и привычку, а не только формальный комплаенс.</div>
       <div style="margin-top:10px;font-size:12px;color:var(--text-dim);"><b style="color:var(--text);">Источники · 3</b>
         <div style="margin-top:6px;line-height:1.7;">
           <div>• <a href="https://ap2-protocol.org/" target="_blank" rel="noopener">AP2 — Agent Payments Protocol (Google), 2025–2026</a> <span style="color:var(--text-faint);">— мандат с лимитами · ✅ 200</span></div>
@@ -129,9 +155,11 @@
       <div style="margin-bottom:9px;"><b style="color:var(--text);">Рубрика авторитетности:</b> T1 — рецензируемые, стандарты, регуляторы, протоколы, топ-исследования; T2 — первичная документация вендора о своём продукте; T3 — маркетинг, SEO, глоссарии, агрегаторы — не используется.</div>
       <div style="margin-bottom:9px;"><b style="color:var(--text);">Пороги 70/80/85</b> — калибровочные эвристики, а не нормы из источников. Их надо проверять на своих данных; «средняя по рынку» здесь не работает.</div>
       <div style="margin-bottom:9px;"><b style="color:var(--text);">Data Moat</b> — не критерий агентности, а устойчивость бизнеса. Указывается отдельным флагом, в 12 баллов не входит.</div>
-      <div style="margin-bottom:9px;"><b style="color:var(--text);">Проверка ссылок:</b> 02.12.2026. У каждой ссылки указан фактический статус (200/403/000); 403/000 — бот-блок или сеть, а не отсутствие источника.</div>
+      <div style="margin-bottom:9px;"><b style="color:var(--text);">JTBD (Job Gate)</b> — пока не балльный критерий: нужно ≥10 независимых источников. Используется как отсекающий предгейт и рамка формулировок. Опора: Christensen et al. (HBR 2016), Christensen Institute, Улвик, Моэста.</div>
+      <div style="margin-bottom:9px;"><b style="color:var(--text);">Andrew Ng — Agentic Workflows</b> — T2-источник (лекции/курс): уточняет формулировки К1–К4 (цикл проверки, стоимость цикла, доля работы), а не вводит новый критерий.</div>
+      <div style="margin-bottom:9px;"><b style="color:var(--text);">Проверка ссылок:</b> 02.12.2026; 21.12.2026 добавлены JTBD/Andrew Ng. У каждой ссылки указан фактический статус (200/403/000); 403/000 — бот-блок или сеть, а не отсутствие источника.</div>
       <div style="padding:12px 16px;border-left:3px solid #58a6ff;background:rgba(88,166,255,.06);border-radius:8px;">
-        <b style="color:var(--text);">Шкала:</b> 4 критерия × 0–3 = 12 баллов. 10–12 — Agentic Native · 6–9 — Transitional Copilot · 0–5 — Legacy / Wrapper.
+        <b style="color:var(--text);">Шкала:</b> Job Gate (без баллов) + 4 критерия × 0–3 = 12 баллов. 10–12 — Agentic Native · 6–9 — Transitional Copilot · 0–5 — Legacy / Single-pass Wrapper. Loop wrapper (замкнутый цикл проверки, инструменты, план) оценивается по тем же четырём критериям, а не отбрасывается за слово «wrapper».
       </div>
     </div>
   </div>
@@ -143,9 +171,8 @@
       <div style="margin-bottom:9px;"><b style="color:var(--red);">К3 «API» и К5 «≥3 системы»</b> — тоже одна ось. Слиты в критерий 2 (верифицируемость).</div>
       <div style="margin-bottom:9px;"><b style="color:var(--yellow);">Data Moat</b> — не критерий агентности, а устойчивость бизнеса. Зрелый SaaS тоже имеет моат. Оставлен как заметка, не в баллах.</div>
       <div style="margin-bottom:9px;"><b style="color:var(--yellow);">Пороги 70/80/85</b> — калибровочные эвристики, а не нормы из источников. Их надо проверять на своих данных.</div>
-      <div style="padding:12px 16px;border-left:3px solid #58a6ff;background:rgba(88,166,255,.06);border-radius:8px;">
-        <b style="color:var(--text);">Почему именно эти четыре:</b> автономия отвечает «это агент или софт», верифицируемость — «может ли сделка закрыться без человека», экономика — «платят ли за результат», доверие — «можно ли это масштабировать». Без любого из четырёх агентная экономика не работает.
-      </div>
+      <div style="margin-bottom:9px;"><b style="color:var(--yellow);">JTBD</b> — не балльный критерий, а отсекающий Job Gate: спрос проверяется до оценки предложения (для балльной шкалы нужно ≥10 источников).</div>
+      <div style="margin-bottom:9px;"><b style="color:var(--text);">Почему именно эти четыре:</b> Job Gate отвечает «зачем и за что платят», автономия — «это агент или софт», верифицируемость — «может ли сделка закрыться без человека», экономика — «платят ли за результат», доверие — «можно ли это масштабировать». Без любого из четырёх агентная экономика не работает.</div>
     </div>
   </div>
 
@@ -153,10 +180,10 @@
     <div style="font-size:17px;font-weight:800;color:var(--text);margin-bottom:6px;">LLM-версия: те же четыре, с поправкой на модель</div>
     <div style="font-size:12.5px;color:var(--text-faint);margin-bottom:14px;">Недетерминизм и стоимость токенов меняют способ измерения, но не сами критерии.</div>
     <div style="font-size:13.5px;line-height:1.75;color:var(--text-dim);">
-      <div style="margin-bottom:9px;"><b style="color:var(--text);">1 · Автономия.</b> Считать по траекториям: доля decision points, где шаг выбирает модель, а не код. Zero-touch — только с guardrails (лимиты, allowlist, kill-switch).</div>
-      <div style="margin-bottom:9px;"><b style="color:var(--text);">2 · Верифицируемость.</b> Бинарный pass/fail недостаточен: evals + порог уверенности, схемы ответа, идемпотентность вызовов.</div>
-      <div style="margin-bottom:9px;"><b style="color:var(--text);">3 · Экономика.</b> Цена за результат требует cost-to-serve: токены, вызовы, латентность. Иначе outcome-цена убыточна.</div>
-      <div style="margin-bottom:9px;"><b style="color:var(--text);">4 · Доверие.</b> Аудит траектории, версия модели, параметры, откат. Без воспроизводимости агента нельзя ни принять, ни застраховать.</div>
+      <div style="margin-bottom:9px;"><b style="color:var(--text);">1 · Автономия.</b> Считать по траекториям: доля decision points, где шаг выбирает модель, а не код; цикл сам решает, когда повторить, остановиться или позвать человека. Zero-touch — только с guardrails (лимиты, allowlist, kill-switch).</div>
+      <div style="margin-bottom:9px;"><b style="color:var(--text);">2 · Верифицируемость.</b> Бинарный pass/fail недостаточен: evals + порог уверенности, схемы ответа, идемпотентность вызовов; замкнутый цикл Reflection (сигнал обратной связи, лимит итераций, стоп-условия).</div>
+      <div style="margin-bottom:9px;"><b style="color:var(--text);">3 · Экономика.</b> Цена за результат требует cost-to-serve: токены, вызовы, латентность, причём считается стоимость всего цикла (test-time compute), а не одного вызова. Иначе outcome-цена убыточна.</div>
+      <div style="margin-bottom:9px;"><b style="color:var(--text);">4 · Доверие.</b> Аудит траектории (включая итерации), версия модели, параметры, откат, лимиты итераций/бюджета. Без воспроизводимости агента нельзя ни принять, ни застраховать.</div>
       <div style="padding:12px 16px;border-left:3px solid #bc8cff;background:rgba(188,140,255,.07);border-radius:8px;">
         Цифры 70/80/85 для LLM-агентов — <b style="color:var(--text);">гипотезы</b>. Калибровать на собственных трассах; «средняя по рынку» здесь не работает.
       </div>
@@ -164,7 +191,7 @@
   </div>
 
   <div class="footer">
-    🔥 Феникс · Критерии соответствия · Декабрь 2026 · <a href="https://nasledstvo2026.github.io/Phoenix/">nasledstvo2026.github.io/Phoenix</a>
+    🔥 Феникс · Критерии соответствия · v3.1 · 21.12.2026 · <a href="https://nasledstvo2026.github.io/Phoenix/">nasledstvo2026.github.io/Phoenix</a>
   </div>
 </div>
 </body>
