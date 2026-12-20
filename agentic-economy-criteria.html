@@ -12,7 +12,7 @@
   <a href="agentic-economy.html" class="back">← Агентная экономика</a>
   <div class="hero">
     <h1 class="page-title">Критерии соответствия</h1>
-    <div class="meta">Job Gate (JTBD) + 4 главных критерия · максимум 12 баллов · версия 3.1 (21.12.2026)</div>
+    <div class="meta">Job Gate (JTBD) + 4 главных критерия · максимум 12 баллов · версия 3.2 (21.12.2026)</div>
   </div>
 
   <div class="item" style="max-width:900px;margin:0 auto 16px;padding:20px 30px;">
@@ -42,12 +42,39 @@
         <b style="color:var(--red);">FAIL</b> — «удобнее/умнее/быстрее вообще», нет плательщика или бюджета, результат нельзя измерить → вердикт <b style="color:var(--text);">«No Job — решение в поиске проблемы»</b>, четыре критерия не считаются.
       </div>
       <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «Помоги мне закрывать первичную обработку заявок на 30% быстрее» → PASS; «ИИ-помощник для всего» → FAIL.</div>
+      <div style="font-size:13.5px;line-height:1.7;color:var(--text-dim);margin-top:8px;">
+        <b style="color:var(--text);">Бюджет и альтернатива (Service-as-a-Software):</b> платят из трудового/сервисного бюджета (зарплата, аутсорс, BPO) или из IT-бюджета (место/лицензия)? Для агентной экономики нужен трудовой: на $1 софта тратится ~$6 услуг. Кто делает работу сейчас: сотрудник или аутсорс? Если задача уже на аутсорсе — есть бюджетная строка, покупатель уже покупает результат (замена вендора, а не реорг); outsourced-задача — клин, insourced — долгосрочный TAM. <b style="color:var(--text);">Copilot</b> продаёт инструмент (работу делает человек), <b style="color:var(--text);">Autopilot</b> продаёт работу (результат).
+      </div>
       <div style="margin-top:10px;font-size:12px;color:var(--text-dim);"><b style="color:var(--text);">Опора</b>
         <div style="margin-top:6px;line-height:1.7;">
           <div>• <a href="https://hbr.org/2016/09/know-your-customers-jobs-to-be-done" target="_blank" rel="noopener">Christensen et al. — Know Your Customers' Jobs to Be Done, HBR, 09.2016</a> <span style="color:var(--text-faint);">— работа: функциональное, социальное, эмоциональное · ✅ 200</span></div>
           <div>• <a href="https://www.christenseninstitute.org/theory/jobs-to-be-done/" target="_blank" rel="noopener">Christensen Institute — Jobs to Be Done Theory</a> <span style="color:var(--text-faint);">— обстоятельства и силы выбора · ✅ 200</span></div>
           <div>• Улвик — Outcome-Driven Innovation <span style="color:var(--text-faint);">— желаемый результат: глагол + метрика + объект + уточнение</span></div>
           <div>• Моэста — Forces of Progress <span style="color:var(--text-faint);">— push, pull, anxiety, habit</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="item" style="padding:24px 30px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#58a6ff,#bc8cff);color:#0a0e14;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;">★</span>
+        <span style="font-size:16px;font-weight:700;color:var(--text);">Экономическая база: от инструментов к результату (Service-as-a-Software)</span>
+      </div>
+      <div style="font-size:13.5px;line-height:1.7;color:var(--text-dim);margin-bottom:8px;">
+        <b style="color:var(--text);">Act 1 → Act 2 (Sequoia, 20.09.2023):</b> от «демо технологии» к решению проблемы клиента end-to-end; агентные системы сами ходят в инструменты и решают задачу целиком; system-wide optimization — забрать кусок работы (очередь заявок, тикеты, PR), а не ускорить одного человека.
+      </div>
+      <div style="font-size:13.5px;line-height:1.7;color:var(--text-dim);margin-bottom:8px;">
+        <b style="color:var(--text);">Copilot продаёт инструмент, Autopilot продаёт работу (Sequoia, 05.03.2026):</b> если продаёшь инструмент — ты в гонке с моделью; если продаёшь работу — каждая новая модель делает твой сервис быстрее и дешевле. На $1 софта приходится ~$6 услуг; TAM — весь трудовой бюджет категории. Старт — там, где работа уже на аутсорсе: есть бюджетная строка, покупатель уже покупает результат, замена вендора вместо реорганизации. Outsourced-задача — клин, insourced-работа — долгосрочный TAM.
+      </div>
+      <div style="font-size:13.5px;line-height:1.7;color:var(--text-dim);margin-bottom:8px;">
+        <b style="color:var(--text);">a16z — рынок AI-агентов:</b> агенты захватывают сервисный/BPO-бюджет, а не место в софте; цена привязана к результату, а не к токенам или лицензии; длинные цепочки работы обслуживает агент. Следствия для шкалы: Job Gate спрашивает бюджет и альтернативу, К1 — доля работы end-to-end, К3 — ценовой якорь на стоимость работы человека/подрядчика.
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--text-dim);"><b style="color:var(--text);">Источники</b>
+        <div style="margin-top:6px;line-height:1.7;">
+          <div>• <a href="https://www.sequoiacap.com/article/generative-ai-act-two/" target="_blank" rel="noopener">Sequoia — Generative AI’s Act Two, 20.09.2023</a> <span style="color:var(--text-faint);">— Act 2 customer-back, агентные системы, system-wide optimization · ✅ 200</span></div>
+          <div>• <a href="https://www.sequoiacap.com/article/services-the-new-software/" target="_blank" rel="noopener">Sequoia — Services: The New Software, 05.03.2026</a> <span style="color:var(--text-faint);">— copilot vs autopilot, $1 софта ≈ $6 услуг, аутсорс как клин · ✅ 200</span></div>
+          <div>• <a href="https://a16z.com/you-are-not-a-model-dont-price-per-token/" target="_blank" rel="noopener">a16z — Don't price per token, 27.08.2026</a> · <a href="https://a16z.com/winning-the-relay-race-long-running-agents-in-high-value-customer-journeys/" target="_blank" rel="noopener">Winning the Relay Race, 14.10.2026</a> <span style="color:var(--text-faint);">— цена за результат, длинные агентные цепочки · ✅ 200</span></div>
+          <div>• a16z — Unbundling the $300B BPO (2025) <span style="color:var(--text-faint);">— сервисные/BPO-бюджеты как рынок агентов</span></div>
         </div>
       </div>
     </div>
@@ -64,7 +91,7 @@
         <b style="color:var(--text);">1</b> — частично, ключевые шаги за человеком ·
         <b style="color:var(--red);">0</b> — каждый шаг по скрипту или вручную.
       </div>
-      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «агент сам ведёт работу до акта» → 3; «бот подсказывает, оформляет человек» → 0. Оценка — по доле работы (job), закрытой end-to-end; цикл сам решает, когда повторить, когда остановиться, когда позвать человека.</div>
+      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «агент сам ведёт работу до акта» → 3; «бот подсказывает, оформляет человек» → 0. Оценка — по доле работы (job), закрытой end-to-end; цикл сам решает, когда повторить, когда остановиться, когда позвать человека. System-wide optimization: забрать кусок работы целиком (очередь заявок, тикеты, PR), а не ускорить одного человека.</div>
       <div style="margin-top:10px;font-size:12px;color:var(--text-dim);"><b style="color:var(--text);">Источники · 4</b>
         <div style="margin-top:6px;line-height:1.7;">
           <div>• <a href="https://www.bcg.com/publications/2026/the-formula-for-agentic-ai-value" target="_blank" rel="noopener">BCG — The Formula for Agentic AI Value, 30.09.2026</a> <span style="color:var(--text-faint);">— сдвиг от ассистента к исполнению · ⚠️ 403 (бот-блок)</span></div>
@@ -104,14 +131,14 @@
         <span style="flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#58a6ff,#bc8cff);color:#0a0e14;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;">3</span>
         <span style="font-size:16px;font-weight:700;color:var(--text);">Результатная экономика: платят за результат клиента</span>
       </div>
-      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Порог: ≥80% выручки от результата/транзакции; результат — метрика клиента, стоимость цикла учтена</div>
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px;">Порог: ≥80% выручки от результата/транзакции; результат — метрика клиента, стоимость цикла учтена, ценовой якорь — трудовой бюджет</div>
       <div style="font-size:13.5px;line-height:1.7;color:var(--text-dim);margin-bottom:8px;">
         <b style="color:var(--green);">3</b> — ≥80% выручки от результата/транзакции, юнит-экономика сходится с учётом стоимости всего цикла (test-time compute) ·
         <b style="color:var(--yellow);">2</b> — 50–79% или outcome + подписка ·
         <b style="color:var(--text);">1</b> — частично, модель не раскрыта ·
         <b style="color:var(--red);">0</b> — подписка за места или токены.
       </div>
-      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «1% с закрытой сделки» → 3; «$29 за место» → 0. Результат — подтверждённый desired outcome клиента (его метрика), а не метрика вендора.</div>
+      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «1% с закрытой сделки» → 3; «$29 за место» → 0. Результат — подтверждённый desired outcome клиента (его метрика), а не метрика вендора. Ценовой якорь — стоимость работы у человека/подрядчика (трудовой бюджет), а не цена места в софте; продажа работы, а не инструмента: если продаётся инструмент — потолок софтовый бюджет и гонка с моделью (Sequoia, 05.03.2026).</div>
       <div style="margin-top:10px;font-size:12px;color:var(--text-dim);"><b style="color:var(--text);">Источники · 4</b>
         <div style="margin-top:6px;line-height:1.7;">
           <div>• <a href="https://a16z.com/you-are-not-a-model-dont-price-per-token/" target="_blank" rel="noopener">a16z — You are not a model. Don't price per token, 27.08.2026</a> <span style="color:var(--text-faint);">— цена за результат · ✅ 200</span></div>
@@ -134,7 +161,7 @@
         <b style="color:var(--text);">1</b> — только логи, без мандата ·
         <b style="color:var(--red);">0</b> — ничего.
       </div>
-      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «агент платит в пределах лимита, лог и откат, отвечает оператор» → 3; «ИИ сам решает, спросить некого» → 0. Доверие — цена переключения: мандат, аудит и откат снимают тревогу и привычку, а не только формальный комплаенс.</div>
+      <div style="font-size:13px;color:var(--text-faint);line-height:1.6;">Пример: «агент платит в пределах лимита, лог и откат, отвечает оператор» → 3; «ИИ сам решает, спросить некого» → 0. Доверие — цена переключения: мандат, аудит и откат снимают тревогу и привычку, а не только формальный комплаенс. При продаже работы риск неудачи на исполнителе — отсюда страховка, откат и ответчик.</div>
       <div style="margin-top:10px;font-size:12px;color:var(--text-dim);"><b style="color:var(--text);">Источники · 3</b>
         <div style="margin-top:6px;line-height:1.7;">
           <div>• <a href="https://ap2-protocol.org/" target="_blank" rel="noopener">AP2 — Agent Payments Protocol (Google), 2025–2026</a> <span style="color:var(--text-faint);">— мандат с лимитами · ✅ 200</span></div>
@@ -157,7 +184,8 @@
       <div style="margin-bottom:9px;"><b style="color:var(--text);">Data Moat</b> — не критерий агентности, а устойчивость бизнеса. Указывается отдельным флагом, в 12 баллов не входит.</div>
       <div style="margin-bottom:9px;"><b style="color:var(--text);">JTBD (Job Gate)</b> — пока не балльный критерий: нужно ≥10 независимых источников. Используется как отсекающий предгейт и рамка формулировок. Опора: Christensen et al. (HBR 2016), Christensen Institute, Улвик, Моэста.</div>
       <div style="margin-bottom:9px;"><b style="color:var(--text);">Andrew Ng — Agentic Workflows</b> — T2-источник (лекции/курс): уточняет формулировки К1–К4 (цикл проверки, стоимость цикла, доля работы), а не вводит новый критерий.</div>
-      <div style="margin-bottom:9px;"><b style="color:var(--text);">Проверка ссылок:</b> 02.12.2026; 21.12.2026 добавлены JTBD/Andrew Ng. У каждой ссылки указан фактический статус (200/403/000); 403/000 — бот-блок или сеть, а не отсутствие источника.</div>
+      <div style="margin-bottom:9px;"><b style="color:var(--text);">Service-as-a-Software</b> — экономическая рамка (Sequoia, a16z), не отдельный балльный критерий: встроена в Job Gate (бюджет: трудовой vs IT; copilot vs autopilot) и К3 (ценовой якорь — стоимость работы).</div>
+      <div style="margin-bottom:9px;"><b style="color:var(--text);">Проверка ссылок:</b> 02.12.2026; 21.12.2026 добавлены JTBD, Andrew Ng, Sequoia/a16z Service-as-a-Software. У каждой ссылки указан фактический статус (200/403/000); 403/000 — бот-блок или сеть, а не отсутствие источника.</div>
       <div style="padding:12px 16px;border-left:3px solid #58a6ff;background:rgba(88,166,255,.06);border-radius:8px;">
         <b style="color:var(--text);">Шкала:</b> Job Gate (без баллов) + 4 критерия × 0–3 = 12 баллов. 10–12 — Agentic Native · 6–9 — Transitional Copilot · 0–5 — Legacy / Single-pass Wrapper. Loop wrapper (замкнутый цикл проверки, инструменты, план) оценивается по тем же четырём критериям, а не отбрасывается за слово «wrapper».
       </div>
@@ -191,7 +219,7 @@
   </div>
 
   <div class="footer">
-    🔥 Феникс · Критерии соответствия · v3.1 · 21.12.2026 · <a href="https://nasledstvo2026.github.io/Phoenix/">nasledstvo2026.github.io/Phoenix</a>
+    🔥 Феникс · Критерии соответствия · v3.2 · 21.12.2026 · <a href="https://nasledstvo2026.github.io/Phoenix/">nasledstvo2026.github.io/Phoenix</a>
   </div>
 </div>
 </body>
