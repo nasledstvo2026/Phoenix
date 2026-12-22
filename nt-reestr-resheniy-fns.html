@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реестр решений ФНС: цель НТ, риски и открытые вопросы</title>
+<style>
+:root{
+  color-scheme:light;
+  --paper:#ffffff; --ink:#16232e; --soft:#53616e; --rule:#d5dce2; --band:#eef3f6;
+  --pno:#2a78d6; --pos:#1baf7a;
+  --high:#b3261e; --mid:#8a5a00; --low:#53616e;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1040px;margin:0 auto;padding:40px 32px 64px}
+p,ul,ol{max-width:72ch}
+h1{font-size:34px;line-height:1.18;letter-spacing:-.01em;margin:0 0 8px;max-width:24ch;text-wrap:balance}
+.meta{color:var(--soft);margin:0 0 28px}
+.lead{font-size:20px;line-height:1.5;margin:0 0 28px;max-width:62ch}
+h2{font-size:24px;line-height:1.25;margin:56px 0 12px;padding-top:16px;border-top:2px solid var(--ink)}
+h3{font-size:18px;margin:28px 0 8px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 6px}
+a{color:#1b5fb0}
+a:focus-visible{outline:2px solid var(--pno);outline-offset:2px}
+nav{margin:0 0 36px;display:flex;flex-wrap:wrap;gap:6px 20px}
+figure{margin:0 0 12px}
+figcaption{color:var(--soft);font-size:15px;max-width:72ch;margin-top:10px}
+.chart-title{font-weight:600;margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:var(--soft);margin:0 0 6px;padding:0;list-style:none;max-width:none}
+.legend li{margin:0;display:flex;align-items:center;gap:7px}
+.sw{width:14px;height:14px;flex:none;border-radius:2px}
+#plot{position:relative;min-height:320px}
+#plot svg{display:block;width:100%;touch-action:pan-y}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;line-height:1.45;padding:8px 10px;border-radius:4px;white-space:nowrap;opacity:0}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:15px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--soft);border-bottom:1px solid var(--ink)}
+td.n,th.n{white-space:nowrap}
+tr.total td{font-weight:600}
+.lvl{font-weight:600;white-space:nowrap}
+.h{color:var(--high)} .m{color:var(--mid)} .l{color:var(--low)}
+.bad{color:var(--high);font-weight:600}
+.rule{background:var(--band);padding:18px 20px;margin:16px 0}
+.rule p:last-child,.rule ul:last-child{margin-bottom:0}
+.note{color:var(--soft);font-size:15px}
+.risk-name{font-weight:600}
+td.key.r{font-weight:400}
+.nb{white-space:nowrap}
+td ul{margin:0;padding-left:18px}
+td li{margin:0 0 3px}
+@media (max-width:720px){
+  main{padding:24px 18px 48px}
+  h1{font-size:27px} .lead{font-size:18px} h2{font-size:21px;margin-top:44px}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tr{padding:12px 0;border-bottom:1px solid var(--rule)}
+  td{border:0;padding:2px 0}
+  td[data-l]::before{content:attr(data-l) ": ";color:var(--soft);font-weight:400}
+  td.key:not(.r){font-weight:600}
+  td.key{font-size:16px;margin-bottom:2px}
+  td.inline{display:inline-block;width:auto;margin-right:18px}
+  td.num{color:var(--soft);font-size:14px}
+  td.num::before{content:"№ "}
+  td.block::before{display:block}
+}
+@media print{
+  main{max-width:none;padding:0} nav{display:none} #tip{display:none}
+  body{font-size:11pt} table{font-size:10pt} tr,figure,.rule{break-inside:avoid} h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Реестр решений ФНС: цель НТ, риски и открытые вопросы</h1>
+<p class="meta">Рабочая версия от 22 декабря 2026. Все расчёты сделаны на 16 млн документов в сутки.</p>
+
+<p class="lead">Уложимся ли в сроки, решает порядок обработки, а не скорость Каркаса. Если ПНО идут первыми до самого Каркаса, хватает нынешних <span class="nb">200 док/с</span>. Если нет, ПНО ждут до 6 часов при сроке 3 часа, и придётся либо разводить потоки по отдельным топикам, либо ускорять Каркас до <span class="nb">320 док/с</span>.</p>
+
+<nav aria-label="Разделы">
+  <a href="#goal">Цель</a><a href="#targets">Целевые значения</a><a href="#load">Нагрузка</a><a href="#tests">Сценарии НТ</a><a href="#risks">Риски</a><a href="#ops">Эксплуатация</a><a href="#open">Открытые вопросы</a><a href="#base">Допущения</a>
+</nav>
+
+<figure>
+  <p class="chart-title">Поток физлиц в Каркас по часам, док/с</p>
+  <ul class="legend">
+    <li><span class="sw" style="background:var(--pno)"></span>ПНО, приход</li>
+    <li><span class="sw" style="background:var(--pos)"></span>ПОС, приход</li>
+    <li><span class="sw" style="background:repeating-linear-gradient(135deg,var(--pos) 0 2px,#fff 2px 5px)"></span>ПОС из очереди</li>
+  </ul>
+  <div id="plot" role="img" aria-label="До полудня поток физлиц 295–310 документов в секунду выше потолка Каркаса 200. ПНО занимает 106–112 и всегда помещается под потолком. Очередь ПОС растёт до 4,3 млн к полудню и разбирается к 18:30."><div id="tip"></div></div>
+  <figcaption>ПНО всегда помещаются под потолок <span class="nb">200 док/с</span>. Всё, что выше линии до полудня, — это ПОС: к 12:00 их накапливается 4,3 млн, и к 18:30 Каркас их разбирает. Срок ПОС — полночь.</figcaption>
+</figure>
+
+<h2 id="goal">Цель</h2>
+<p>К старту Реестра решений подтвердить на НТ, что цепочка Транспорт → Гейтвей → ДДС → Каркас обрабатывает 16 млн документов в сутки и держит сроки, в том числе после двухчасового ночного простоя.</p>
+<table>
+  <thead><tr><th>Поток</th><th>Доля</th><th>Срок исполнения</th></tr></thead>
+  <tbody>
+    <tr><td class="key">ПНО, поручения на списание</td><td data-l="Доля">36%</td><td data-l="Срок">3 часа операционного дня с момента размещения в реестре. Пришедшие ночью — до 12:00</td></tr>
+    <tr><td class="key">ПОС, приостановления операций</td><td data-l="Доля">64%</td><td data-l="Срок">До полуночи того же дня для всех, кто пришёл до закрытия операционного дня</td></tr>
+  </tbody>
+</table>
+<p>Операционный день: понедельник–четверг 09:00–17:00, пятница 09:00–16:00. Обрабатывать документы можно круглосуточно.</p>
+<p><b>Дата старта.</b> По действующему закону — 1 января 2027. Комитет Госдумы поддержал перенос на 1 апреля, второе и третье чтение запланированы на 23 декабря (<a href="https://1prime.ru/20261221/gosduma-876217821.html">Прайм, 21.12.2026</a>).</p>
+
+<h2 id="targets">Целевые значения</h2>
+<table>
+  <thead><tr><th>АС</th><th>Что делает</th><th>Сейчас</th><th>Цель, док/с</th><th>Время прохода ПНО, p99</th></tr></thead>
+  <tbody>
+    <tr><td class="key">Транспорт</td><td>Забирает документы из реестра ФНС, передаёт в Гейтвей через Kafka</td><td data-l="Сейчас">~5 мин</td><td data-l="Цель, док/с">380</td><td data-l="Время, p99">до 5 мин</td></tr>
+    <tr><td class="key">Гейтвей</td><td>Находит счета клиента по ИНН</td><td data-l="Сейчас">~10 мин</td><td data-l="Цель, док/с">380</td><td data-l="Время, p99">до 5 мин</td></tr>
+    <tr><td class="key">ДДС</td><td>Разделяет юрлиц и физлиц</td><td data-l="Сейчас">~15 мин</td><td data-l="Цель, док/с">380</td><td data-l="Время, p99">до 5 мин</td></tr>
+    <tr><td class="key">Каркас</td><td>Исполняет документы физлиц, 85% потока</td><td data-l="Сейчас">до 30 мин, <span class="nb">200 док/с</span> (замер НТ)</td><td data-l="Цель, док/с">200 с приоритетом ПНО, 320 без него</td><td data-l="Время, p99">до 45 мин</td></tr>
+    <tr class="total"><td class="key">Вся цепочка</td><td></td><td data-l="Сейчас">~60 мин</td><td data-l="Цель, док/с">380 на входе</td><td data-l="Время, p99">до 60 мин</td></tr>
+  </tbody>
+</table>
+<p><span class="nb">380 док/с</span> — это пик 365 плюс небольшой запас. Разгонять Транспорт сильнее вредно: лишние документы лягут в общую очередь перед Каркасом, где приоритета нет.</p>
+
+<h3>Какая скорость нужна Каркасу</h3>
+<table>
+  <thead><tr><th>Каркас</th><th>Приоритет ПНО</th><th>Обычный день</th><th>После простоя 07:00–09:00</th><th>Остаётся под досписания</th></tr></thead>
+  <tbody>
+    <tr><td class="key"><span class="nb">200 док/с</span></td><td data-l="Приоритет ПНО">работает</td><td data-l="Обычный день">сроки держим, очередь ПОС уходит к 18:30</td><td data-l="После простоя">сроки держим, очередь уходит к 20:40</td><td data-l="Под досписания"><span class="nb">~20 док/с</span></td></tr>
+    <tr><td class="key"><span class="nb">240 док/с</span></td><td data-l="Приоритет ПНО">работает</td><td data-l="Обычный день">сроки держим, очередь уходит к 15:10</td><td data-l="После простоя">сроки держим, очередь уходит к 17:20</td><td data-l="Под досписания"><span class="nb">~60 док/с</span></td></tr>
+    <tr><td class="key"><span class="nb">200 док/с</span></td><td data-l="Приоритет ПНО">не работает</td><td data-l="Обычный день"><span class="bad">срыв:</span> ПНО ждут до 6 часов</td><td data-l="После простоя"><span class="bad">срыв:</span> ПНО ждут до 8 часов</td><td data-l="Под досписания">нет</td></tr>
+    <tr><td class="key"><span class="nb">320 док/с</span></td><td data-l="Приоритет ПНО">не работает</td><td data-l="Обычный день">сроки держим, очереди нет</td><td data-l="После простоя">на грани: до срока ПНО остаётся ~10 минут</td><td data-l="Под досписания">после простоя нет</td></tr>
+  </tbody>
+</table>
+<p>«Работает» значит, что ПНО обгоняют ПОС на всём пути до исполнения. Одного приоритета в Транспорте и Гейтвее мало: если не сдерживать приём, очередь всё равно встанет перед Каркасом.</p>
+<p>На прогнозных 10,53 млн документов <span class="nb">200 док/с</span> хватает в обычный день и без приоритета. После ночного простоя на 2 часа ПНО уже выходят на самую границу срока.</p>
+
+<div class="rule">
+  <p><b>Правило решения после теста с накоплением</b></p>
+  <ul>
+    <li>ПНО обгоняют ПОС до Каркаса: оставляем <span class="nb">200 док/с</span>, следующий рубеж — 240 под досписания.</li>
+    <li>Не обгоняют: разводим ПНО и ПОС по отдельным топикам либо ускоряем Каркас до <span class="nb">320 док/с</span>.</li>
+  </ul>
+</div>
+
+<h2 id="load">Профиль нагрузки</h2>
+<table>
+  <thead><tr><th>Интервал</th><th>Доля суток</th><th>Прогноз 10,53 млн, док/с</th><th>Цель НТ 16 млн, док/с</th><th>Из них в Каркас, док/с</th></tr></thead>
+  <tbody>
+    <tr><td class="key">00:00–09:00</td><td data-l="Доля суток">70,4%</td><td data-l="Прогноз 10,53 млн, док/с">228,7</td><td data-l="Цель 16 млн, док/с">347,5</td><td data-l="В Каркас, док/с">295 (ПНО 106, ПОС 189)</td></tr>
+    <tr><td class="key">09:00–12:00</td><td data-l="Доля суток">24,6%</td><td data-l="Прогноз 10,53 млн, док/с">240,2</td><td data-l="Цель 16 млн, док/с">364,9</td><td data-l="В Каркас, док/с">310 (ПНО 112, ПОС 199)</td></tr>
+    <tr><td class="key">12:00–24:00</td><td data-l="Доля суток">5,0%</td><td data-l="Прогноз 10,53 млн, док/с">12,2</td><td data-l="Цель 16 млн, док/с">18,5</td><td data-l="В Каркас, док/с">16 (ПНО 6, ПОС 10)</td></tr>
+  </tbody>
+</table>
+<p>Значения — средние за интервал, всплески внутри часа в них не видны. Отмены при нулевом сальдо ЕНС уже входят в этот поток.</p>
+
+<h2 id="tests">Сценарии НТ и критерии успеха</h2>
+<table>
+  <thead><tr><th>№</th><th>Сценарий</th><th>Успех, если</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td class="key">Пик: <span class="nb">365 док/с</span> три часа подряд</td><td data-l="Успех">В Транспорте, Гейтвее и ДДС очередь не растёт, ПНО проходят цепочку за 60 минут по p99</td></tr>
+    <tr><td class="num">2</td><td class="key">Полные сутки, 16 млн по профилю</td><td data-l="Успех">Все ПНО исполнены за 3 часа, все ПОС — до полуночи. По расчёту очередь уходит к 18:30</td></tr>
+    <tr><td class="num">3</td><td class="key">Ночной простой 07:00–09:00 и разбор очереди</td><td data-l="Успех">Ночные ПНО исполнены до 12:00, остальные за 3 часа, ПОС — до полуночи. По расчёту очередь уходит к 20:40</td></tr>
+    <tr><td class="num">4</td><td class="key">Накопление: 1 млн ПНО и 1 млн ПОС, затем разбор при живом потоке</td><td data-l="Успех">Последний накопленный ПНО исполнен в Каркасе за 1,5 часа, новые ПНО обгоняют накопленные ПОС. Критерий «3 часа» не подходит: 2 млн документов разбираются за ~2,4 часа и без приоритета</td></tr>
+    <tr><td class="num">5</td><td class="key">Дневной простой 10:00–11:30</td><td data-l="Успех">ПНО исполнены за 3 часа. Два часа простоя днём — предел: вместе с часом прохода это ровно 3 часа</td></tr>
+    <tr><td class="num">6</td><td class="key">Всплеск: <span class="nb">550 док/с</span> на 15 минут</td><td data-l="Успех">Нет ошибок и потерь, очередь после всплеска уходит, ПНО в сроке</td></tr>
+    <tr><td class="num">7</td><td class="key">Забор из реестра ФНС: фильтр по типу, замедление приёма, перезапуск</td><td data-l="Успех">Транспорт берёт сначала ПНО, держит <span class="nb">380 док/с</span> и после перезапуска продолжает без пропусков</td></tr>
+    <tr><td class="num">8</td><td class="key">Основной поток вместе с досписаниями в профиле зарплатного дня</td><td data-l="Успех">Сроки ПНО и ПОС сохраняются. Проводим после отдельного НТ досписаний</td></tr>
+  </tbody>
+</table>
+<h3>Общие требования ко всем сценариям</h3>
+<ul>
+  <li>Ни одного потерянного документа и ни одного исполненного дважды.</li>
+  <li>Срок считаем от размещения в реестре ФНС, а не от входа в Транспорт.</li>
+  <li>В каждой АС отдельно измеряем ожидание в очереди и саму обработку.</li>
+</ul>
+
+<h2 id="risks">Риски</h2>
+<p>Порядок — по убыванию приоритета. Вероятность и влияние — экспертная оценка, её нужно подтвердить с командой.</p>
+<table>
+  <thead><tr><th>№</th><th>Риск</th><th>Вероятность</th><th>Влияние</th><th>Меры</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td class="key r"><span class="risk-name">ПНО застревают за ПОС.</span> Приоритет есть только в Транспорте и Гейтвее, на НТ не проверен, топики общие</td><td class="inline" data-l="Вероятность"><span class="lvl h">Высокая</span></td><td class="inline" data-l="Влияние"><span class="lvl h">Высокое</span></td><td class="block" data-l="Меры"><ul><li>Забирать из реестра сначала ПНО и вести приём в темпе Каркаса</li><li>Проверить сценарием 4 до исполнения в Каркасе</li><li>Запасной вариант: отдельные топики или <span class="nb">320 док/с</span></li></ul></td></tr>
+    <tr><td class="num">2</td><td class="key r"><span class="risk-name">API ФНС не даст нужный режим.</span> Лимиты неизвестны, забор по типу не проверен, а на нём держится мера по риску 1</td><td class="inline" data-l="Вероятность"><span class="lvl m">Средняя</span></td><td class="inline" data-l="Влияние"><span class="lvl h">Высокое</span></td><td class="block" data-l="Меры"><ul><li>Запросить лимиты у ФНС письменно</li><li>Прогнать сценарий 7 на стенде</li></ul></td></tr>
+    <tr><td class="num">3</td><td class="key r"><span class="risk-name">Досписания занимают мощность Каркаса.</span> При <span class="nb">200 док/с</span> под них остаётся <span class="nb">~20 док/с</span>, это 1,7 млн операций в сутки</td><td class="inline" data-l="Вероятность"><span class="lvl m">Средняя</span></td><td class="inline" data-l="Влияние"><span class="lvl h">Высокое</span></td><td class="block" data-l="Меры"><ul><li>Взять из прома число досписаний в зарплатный день</li><li>Провести совместный прогон, сценарий 8</li><li>Поднять Каркас до <span class="nb">240 док/с</span>, резерв вырастет до ~60</li></ul></td></tr>
+    <tr><td class="num">4</td><td class="key r"><span class="risk-name">Разовый перенос поручений на старте.</span> Пик сверх суточного профиля и риск двойного списания</td><td class="inline" data-l="Вероятность"><span class="lvl m">Средняя</span></td><td class="inline" data-l="Влияние"><span class="lvl h">Высокое</span></td><td class="block" data-l="Меры"><ul><li>Получить у ФНС объём и график переноса</li><li>Проверять дубли между СМЭВ и Реестром до исполнения</li><li>Добавить сценарий НТ, когда станет известен объём</li></ul></td></tr>
+    <tr><td class="num">5</td><td class="key r"><span class="risk-name">Запас Каркаса всего 10%.</span> Ниже <span class="nb">180 док/с</span> часть ПОС после двухчасового простоя не успевает до полуночи</td><td class="inline" data-l="Вероятность"><span class="lvl m">Средняя</span></td><td class="inline" data-l="Влияние"><span class="lvl h">Высокое</span></td><td class="block" data-l="Меры"><ul><li>Сверить мощность стенда НТ и прома</li><li>Найти узкое место, отделив ожидание от обработки</li><li>Поставить рубеж <span class="nb">240 док/с</span></li></ul></td></tr>
+    <tr><td class="num">6</td><td class="key r"><span class="risk-name">Юрлица исполняются вне нашего НТ.</span> 15% потока, до <span class="nb">55 док/с</span>, расходятся по нескольким фабрикам, срок ПНО тот же</td><td class="inline" data-l="Вероятность"><span class="lvl m">Средняя</span></td><td class="inline" data-l="Влияние"><span class="lvl h">Высокое</span></td><td class="block" data-l="Меры"><ul><li>Взять разбивку по фабрикам из логов ДДС</li><li>Получить от каждого владельца результат НТ и подтверждение срока</li><li>До разбивки требовать от каждой фабрики <span class="nb">55 док/с</span></li></ul></td></tr>
+    <tr><td class="num">7</td><td class="key r"><span class="risk-name">Дневной простой дольше 1,5 часа.</span> Для ПНО, пришедших в его начале, запаса почти не остаётся</td><td class="inline" data-l="Вероятность"><span class="lvl l">Низкая</span></td><td class="inline" data-l="Влияние"><span class="lvl h">Высокое</span></td><td class="block" data-l="Меры"><ul><li>Установить восстановление цепочки днём за 1 час</li><li>Отработать сценарий 5 вместе с сопровождением</li></ul></td></tr>
+    <tr><td class="num">8</td><td class="key r"><span class="risk-name">Старт 1 января, если перенос не примут</span></td><td class="inline" data-l="Вероятность"><span class="lvl l">Низкая</span></td><td class="inline" data-l="Влияние"><span class="lvl h">Высокое</span></td><td class="block" data-l="Меры"><ul><li>Держать план старта 1 января до публикации закона</li></ul></td></tr>
+    <tr><td class="num">9</td><td class="key r"><span class="risk-name">Работы на системах ночью.</span> Привычное окно теперь самое загруженное: с 00:00 до 09:00 приходит 70% суток</td><td class="inline" data-l="Вероятность"><span class="lvl m">Средняя</span></td><td class="inline" data-l="Влияние"><span class="lvl m">Среднее</span></td><td class="block" data-l="Меры"><ul><li>Перенести работы на 19:00–22:00, после разбора очереди ПОС</li></ul></td></tr>
+    <tr><td class="num">10</td><td class="key r"><span class="risk-name">Снятие блокировки ждёт до вечера.</span> Если отмены приходят как ПОС, они встанут в общий хвост, и клиент без долга останется с блокировкой</td><td class="inline" data-l="Вероятность"><span class="lvl m">Средняя</span></td><td class="inline" data-l="Влияние"><span class="lvl m">Среднее</span></td><td class="block" data-l="Меры"><ul><li>Уточнить тип документа для отмен</li><li>Обрабатывать отмены раньше обычных ПОС</li></ul></td></tr>
+    <tr><td class="num">11</td><td class="key r"><span class="risk-name">Время первых трёх АС не измерено под пиком.</span> 5, 10 и 15 минут — оценка на текущем потоке</td><td class="inline" data-l="Вероятность"><span class="lvl m">Средняя</span></td><td class="inline" data-l="Влияние"><span class="lvl m">Среднее</span></td><td class="block" data-l="Меры"><ul><li>Снять p99 в сценарии 1, начать с ДДС</li></ul></td></tr>
+  </tbody>
+</table>
+
+<h2 id="ops">Готовность к эксплуатации</h2>
+<p>Без этого НТ пройдёт, а в проме о срыве узнаем слишком поздно.</p>
+<ul>
+  <li><b>Главная метрика</b> — возраст самого старого неисполненного ПНО в часах операционного дня. Предупреждение на 1,5 часа, авария на 2 часах.</li>
+  <li><b>Сверка каждый час:</b> размещено в реестре = исполнено + в очереди + отклонено.</li>
+  <li><b>Аварийный режим:</b> сопровождение может остановить приём ПОС, чтобы вся мощность ушла на ПНО. Нужны инструкция и ответственный.</li>
+  <li><b>Прогноз на вечер:</b> если к 18:00 в очереди больше 4 млн ПОС, до полуночи они не успеют. Тревогу поднимаем на 3 млн.</li>
+</ul>
+
+<h2 id="open">Открытые вопросы</h2>
+<table>
+  <thead><tr><th>№</th><th>Вопрос</th><th>Кто отвечает</th><th>На что влияет</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td class="key">Какие лимиты у API реестра: запросов в секунду, документов в ответе?</td><td data-l="Кто отвечает">ФНС</td><td data-l="Влияет на">Можно ли забирать <span class="nb">380 док/с</span></td></tr>
+    <tr><td class="num">2</td><td class="key">Работает ли забор по типу документа?</td><td data-l="Кто отвечает">ФНС, команда Транспорта</td><td data-l="Влияет на">Приоритет ПНО без отдельных топиков</td></tr>
+    <tr><td class="num">3</td><td class="key">Каков объём и график переноса действующих поручений?</td><td data-l="Кто отвечает">ФНС</td><td data-l="Влияет на">Сценарий старта, риск 4</td></tr>
+    <tr><td class="num">4</td><td class="key">Размещает ли ФНС документы в выходные и праздники?</td><td data-l="Кто отвечает">ФНС</td><td data-l="Влияет на">Нагрузку понедельника и окна работ</td></tr>
+    <tr><td class="num">5</td><td class="key">Старт 1 января или 1 апреля?</td><td data-l="Кто отвечает">Госдума, решение ожидается 23 декабря</td><td data-l="Влияет на">Весь план</td></tr>
+    <tr><td class="num">6</td><td class="key">Доходит ли приоритет ПНО до Каркаса?</td><td data-l="Кто отвечает">Команда НТ, тест с накоплением</td><td data-l="Влияет на">Выбор между 200 и <span class="nb">320 док/с</span></td></tr>
+    <tr><td class="num">7</td><td class="key">Какой p99 у Транспорта, Гейтвея и ДДС под пиком?</td><td data-l="Кто отвечает">Команда НТ</td><td data-l="Влияет на">Бюджет времени ПНО</td></tr>
+    <tr><td class="num">8</td><td class="key">Равен ли стенд НТ прому по мощности?</td><td data-l="Кто отвечает">Команда НТ, сопровождение</td><td data-l="Влияет на">Можно ли переносить <span class="nb">200 док/с</span> на пром</td></tr>
+    <tr><td class="num">9</td><td class="key">Сколько досписаний приходится на зарплатный день?</td><td data-l="Кто отвечает">Команда Каркаса</td><td data-l="Влияет на">Нужен ли рубеж <span class="nb">240 док/с</span></td></tr>
+    <tr><td class="num">10</td><td class="key">Как поток юрлиц делится между фабриками и кто владельцы?</td><td data-l="Кто отвечает">Команда ДДС</td><td data-l="Влияет на">Требования к каждой фабрике</td></tr>
+    <tr><td class="num">11</td><td class="key">Отмены приходят как ПНО или как ПОС?</td><td data-l="Кто отвечает">Аналитики, ФНС</td><td data-l="Влияет на">Порядок обработки, риск 10</td></tr>
+    <tr><td class="num">12</td><td class="key">Каким документом банка закреплён срок ПОС до полуночи?</td><td data-l="Кто отвечает">Методологи, юристы</td><td data-l="Влияет на">Вывод, что Каркасу хватает <span class="nb">200 док/с</span></td></tr>
+  </tbody>
+</table>
+
+<h2 id="base">Допущения и рамки</h2>
+<ul>
+  <li>Профиль суток взят из прогноза на 10 531 369 документов и пропорционально увеличен до 16 млн (коэффициент 1,52).</li>
+  <li>Физлица — 85% потока в каждом интервале. ПНО и ПОС распределены по суткам одинаково.</li>
+  <li>Если операционный день закончился раньше трёх часов, остаток срока ПНО переходит на следующий операционный день.</li>
+  <li>Время разбора очередей получено на расчётной модели, а не на стенде. НТ должно его подтвердить.</li>
+  <li>Предложены и ещё не согласованы: время p99 по АС, всплеск <span class="nb">550 док/с</span>, восстановление за 1 час, пороги мониторинга.</li>
+  <li>Вне этого НТ: досписания по зачислениям (отдельное НТ) и исполнение юрлиц в фабриках.</li>
+</ul>
+<h3>Источники</h3>
+<ul>
+  <li><a href="https://www.alta.ru/tamdoc/25fz0425/">425-ФЗ от 28.11.2025</a> — срок исполнения поручений, реестровая модель</li>
+  <li><a href="https://1prime.ru/20261221/gosduma-876217821.html">Прайм, 21.12.2026</a> и <a href="https://www.interfax.ru/business/1138000">Интерфакс, 21.12.2026</a> — перенос старта</li>
+  <li>Документ «Прогнозируемая нагрузка в Реестре решений с 1 января 2027 года», пункт 3</li>
+</ul>
+</main>
+
+<script>
+(function(){
+  var F=0.85*16e6/10531369, T=[[0,9,228.7334],[9,12,240.1701],[12,24,12.1891]], CAP=200;
+  function rate(h){for(var i=0;i<3;i++) if(h>=T[i][0]&&h<T[i][1]) return T[i][2]*F; return T[2][2]*F;}
+  function queue(h){ // млн документов ПОС в очереди к часу h
+    var q=0,dt=1/60; for(var t=0;t<h-1e-9;t+=dt) q=Math.max(0,q+(rate(t)-CAP)*dt*3600); return q/1e6;}
+  var end=12; while(queue(end)>0.0005) end+=1/60;
+  var box=document.getElementById('plot'),tip=document.getElementById('tip'),NS='http://www.w3.org/2000/svg';
+  function el(n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e;}
+  function hhmm(h){var m=Math.round(h*60);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+  function draw(){
+    var W=box.clientWidth,small=W<560,H=small?300:360,L=36,R=8,Tp=14,B=28,max=350;
+    var x=function(h){return L+(W-L-R)*h/24}, y=function(v){return Tp+(H-Tp-B)*(1-v/max)};
+    var old=box.querySelector('svg'); if(old) old.remove();
+    var s=el('svg',{viewBox:'0 0 '+W+' '+H,height:H,'aria-hidden':'true'});
+    var d=el('defs',{}),p=el('pattern',{id:'hx',width:6,height:6,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'});
+    p.appendChild(el('rect',{width:2.4,height:6,fill:'#1baf7a'}));d.appendChild(p);s.appendChild(d);
+    [0,100,200,300].forEach(function(v){
+      s.appendChild(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:v?'#e3e8ec':'#9aa6b1','stroke-width':1}));
+      s.appendChild(el('text',{x:L-6,y:y(v)+4,'text-anchor':'end','font-size':12,fill:'#53616e'},v));});
+    (small?[0,6,9,12,18,24]:[0,3,6,9,12,15,18,21,24]).forEach(function(h){
+      s.appendChild(el('text',{x:x(h),y:H-8,'text-anchor':h==0?'start':h==24?'end':'middle','font-size':12,fill:'#53616e'},String(h).padStart(2,'0')+':00'));});
+    T.forEach(function(t,i){
+      var tot=t[2]*F,pno=tot*.36,g=i<2?2:0,w=x(t[1])-x(t[0])-g;
+      s.appendChild(el('rect',{x:x(t[0]),width:w,y:y(pno),height:y(0)-y(pno),fill:'#2a78d6'}));
+      s.appendChild(el('rect',{x:x(t[0]),width:w,y:y(tot),height:Math.max(1,y(pno)-y(tot)-(i<2?2:1)),fill:'#1baf7a'}));
+    });
+    var low=T[2][2]*F;
+    s.appendChild(el('rect',{x:x(12),width:x(end)-x(12),y:y(CAP),height:y(low)-y(CAP)-2,fill:'url(#hx)'}));
+    s.appendChild(el('line',{x1:L,x2:W-R,y1:y(CAP),y2:y(CAP),stroke:'#16232e','stroke-width':2}));
+    s.appendChild(el('text',{x:W-R,y:y(CAP)-8,'text-anchor':'end','font-size':13,'font-weight':600,fill:'#16232e'},small?'Каркас: 200 док/с':'Потолок Каркаса сейчас: 200 док/с'));
+    function lab(h,v,t){s.appendChild(el('text',{x:x(h),y:y(v)+5,'text-anchor':'middle','font-size':small?12:14,'font-weight':600,fill:'#fff'},t));}
+    lab(4.5,53,'ПНО 106');lab(10.5,56,small?'112':'ПНО 112');
+    s.appendChild(el('rect',{x:x(4.5)-38,y:y(150)-12,width:76,height:24,rx:3,fill:'#fff'}));
+    s.appendChild(el('text',{x:x(4.5),y:y(150)+5,'text-anchor':'middle','font-size':small?12:14,'font-weight':600,fill:'#16232e'},'ПОС 189'));
+    var bw=small?34:76;
+    s.appendChild(el('rect',{x:x(10.5)-bw/2,y:y(150)-12,width:bw,height:24,rx:3,fill:'#fff'}));
+    s.appendChild(el('text',{x:x(10.5),y:y(150)+5,'text-anchor':'middle','font-size':small?12:14,'font-weight':600,fill:'#16232e'},small?'199':'ПОС 199'));
+    s.appendChild(el('text',{x:x(end)+6,y:y(108),'font-size':13,fill:'#16232e'},small?'к 18:30':'очередь ПОС'));
+    s.appendChild(el('text',{x:x(end)+6,y:y(108)+17,'font-size':13,fill:'#16232e'},small?'пусто':'разобрана к 18:30'));
+    var cr=el('line',{y1:Tp,y2:y(0),stroke:'#16232e','stroke-width':1,opacity:0});s.appendChild(cr);
+    s.addEventListener('pointermove',function(e){
+      var b=s.getBoundingClientRect(),h=Math.max(0,Math.min(23.99,((e.clientX-b.left)-L)/(W-L-R)*24)),r=rate(h);
+      cr.setAttribute('x1',x(h));cr.setAttribute('x2',x(h));cr.setAttribute('opacity',.6);
+      tip.innerHTML=hhmm(h)+'<br>ПНО '+Math.round(r*.36)+' док/с<br>ПОС '+Math.round(r*.64)+' док/с<br>Очередь ПОС '+queue(h).toFixed(1).replace('.',',')+' млн';
+      tip.style.opacity=1;var tw=tip.offsetWidth;
+      tip.style.left=Math.min(W-tw-4,Math.max(4,x(h)+12+(x(h)+tw+20>W?-tw-24:0)))+'px';tip.style.top='20px';});
+    s.addEventListener('pointerleave',function(){tip.style.opacity=0;cr.setAttribute('opacity',0);});
+    box.insertBefore(s,tip);
+  }
+  draw();var tm;window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(draw,120);});
+})();
+</script>
+</body>
+</html>
