@@ -103,10 +103,11 @@
       font-weight: 800;
       color: #0a0e14;
     }
-    .spectrum .z1 { flex: 0 0 50%; background: #f85149; display: flex; align-items: center; justify-content: center; }
-    .spectrum .z2 { flex: 0 0 33%; background: #e3b341; display: flex; align-items: center; justify-content: center; }
-    .spectrum .z3 { flex: 0 0 17%; background: #7ee787; display: flex; align-items: center; justify-content: center; }
-    .spectrum-label { display: flex; justify-content: space-between; margin-top: 7px; font-size: 11px; color: var(--text-dim); }
+    .spectrum .z1 { flex: 0 0 44%; background: #f85149; display: flex; align-items: center; justify-content: center; }
+    .spectrum .z2 { flex: 0 0 17%; background: #e3b341; display: flex; align-items: center; justify-content: center; }
+    .spectrum .z3 { flex: 0 0 17%; background: #79c0ff; display: flex; align-items: center; justify-content: center; }
+    .spectrum .z4 { flex: 0 0 22%; background: #7ee787; display: flex; align-items: center; justify-content: center; }
+    .spectrum-label { display: flex; justify-content: space-between; margin-top: 7px; font-size: 10px; color: var(--text-dim); gap: 4px; }
     .criteria {
       max-width: 620px;
       margin: 0 auto;
@@ -150,7 +151,7 @@
   <a href="agentic-economy.html" class="back">← Агентная экономика</a>
   <div class="hero">
     <h1 class="page-title">Требования к бизнес-идее</h1>
-    <div class="meta">Пройди 5 ворот → набери 10–12 баллов по 4 критериям · актуально на 18.12.2026</div>
+    <div class="meta">Пройди 5 ворот → набери 16+ баллов Target по 8 критериям · MVP отдельно · актуально на 22.12.2026</div>
   </div>
 
 
@@ -292,76 +293,105 @@
     </div>
     <div class="arrow">✓ да ↓</div>
 
-    <div class="start" style="border-color: rgba(126,231,135,0.45);">ОЦЕНКА ПО 4 КРИТЕРИЯМ</div>
+    <div class="start" style="border-color: rgba(126,231,135,0.45);">ОЦЕНКА ПО 8 КРИТЕРИЯМ</div>
   </div>
 
   <!-- ═══ Шкала вердикта ═══ -->
   <div class="verdict">
-    <div class="title">Вердикт · 0–12 баллов</div>
+    <div class="title">Вердикт по Target · 0–24 балла (MVP — отдельно)</div>
     <div class="spectrum">
-      <div class="z1">0–5</div>
-      <div class="z2">6–9</div>
-      <div class="z3">10–12</div>
+      <div class="z1">0–11</div>
+      <div class="z2">12–15</div>
+      <div class="z3">16–19</div>
+      <div class="z4">20–24</div>
     </div>
     <div class="spectrum-label">
-      <span>Софт / обёртка</span>
-      <span>Copilot · переупаковать</span>
-      <span>Строим</span>
+      <span>Классический SaaS / обёртка</span>
+      <span>Пограничная зона</span>
+      <span>Сильный коммерческий агент</span>
+      <span>Эталонный агент</span>
     </div>
   </div>
 
-  <!-- ═══ 4 критерия с примерами ═══ -->
+  <!-- ═══ 8 критериев агентной экономики (v4.0) ═══ -->
   <div class="criteria" style="margin-top:20px;">
     <div class="crit">
-      <div class="k" style="color:#58a6ff;">A · Автономия</div>
-      <div class="name">Агент сам выбирает следующий шаг</div>
-      <div class="th">≥ 70% <small>решений / ≥ 80% сделок</small></div>
-      <div class="ex">💡 <b>Klarna</b>: 2/3 обращений закрываются без человека<br>💡 <b>Сбер</b>: 55% корпоративных кредитных сделок полностью автономно<br>💡 <b>Devin</b>: от задачи до готового кода без ручных шагов</div>
+      <div class="k" style="color:#58a6ff;">K1 · Автономия и исполнение</div>
+      <div class="name">Закрывает работу end-to-end, сам планирует шаги и обрабатывает ошибки</div>
+      <div class="th">0–3 <small>MVP / Target</small></div>
+      <div class="ex">💡 <b>Klarna</b>: 2/3 обращений закрываются без человека<br>💡 <b>Сбер</b>: 55% корпоративных кредитных сделок полностью автономно<br>💡 <b>Devin</b>: от задачи до готового кода</div>
     </div>
     <div class="crit">
-      <div class="k" style="color:#56d4dd;">B · Верифицируемость</div>
-      <div class="name">API и объективная машинная приёмка</div>
-      <div class="th">≥ 85% <small>этапов</small></div>
-      <div class="ex">💡 <b>Klarna AI</b> (платежи): весь цикл через API, приёмка по статусам<br>💡 <b>Devin</b> (GitHub): код и PR через API, приёмка по тестам<br>💡 <b>Мосбиржа</b>: MCP-коннектор для агентов; <b>Harbor</b> — стандарт приёмки</div>
+      <div class="k" style="color:#56d4dd;">K2 · Верифицируемость и среда</div>
+      <div class="name">Объективная приёмка (тесты, статусы БД, транзакции); API + Browser/Computer Use</div>
+      <div class="th">0–3 <small>MVP / Target</small></div>
+      <div class="ex">💡 <b>Devin</b>: код и PR через API, приёмка по тестам<br>💡 <b>Intercom Fin</b>: обращение закрыто без эскалации<br>💡 <b>Мосбиржа</b>: MCP-коннектор; <b>Harbor</b> — стандарт приёмки</div>
     </div>
     <div class="crit">
-      <div class="k" style="color:#7ee787;">C · Результатная экономика</div>
-      <div class="name">Платят за результат, а не за доступ</div>
-      <div class="th">≥ 80% <small>выручки</small></div>
-      <div class="ex">💡 <b>Intercom Fin</b>: $0,99 за решённый диалог<br>💡 <b>Sierra / Decagon</b>: тариф за резолюцию, а не подписка<br>💡 <b>Sierra</b>: $400 млн выручки и оценка $30 млрд на outcome-модели</div>
+      <div class="k" style="color:#7ee787;">K3 · Экономика результата</div>
+      <div class="name">Оплата за результат/ACU, test-time compute в юнит-экономике, якорь — ФОТ</div>
+      <div class="th">0–3 <small>MVP / Target</small></div>
+      <div class="ex">💡 <b>Intercom Fin</b>: $0,99 за решённый диалог<br>💡 <b>Sierra / Decagon</b>: тариф за резолюцию<br>💡 <b>Sierra</b>: $400 млн выручки на outcome-модели</div>
     </div>
     <div class="crit">
-      <div class="k" style="color:#bc8cff;">D · Доверие</div>
-      <div class="name">Мандат, аудит, откат, ответчик</div>
-      <div class="th">4 <small>элемента</small></div>
-      <div class="ex">💡 <b>AP2</b>: подписанный мандат с лимитами<br>💡 <b>Stripe MPP</b>: credential + receipt; <b>EU AI Act</b> — надзор<br>💡 <b>ЦБ РФ</b>: двойной контроль лимитов; <b>Cyera</b> — $1 млрд на безопасность агентов</div>
+      <div class="k" style="color:#bc8cff;">K4 · Защищаемость контекстом</div>
+      <div class="name">Закрытые данные клиента и уникальная история решений (Context & Workflow Moat)</div>
+      <div class="th">0–3 <small>MVP / Target</small></div>
+      <div class="ex">💡 <b>Граф действий</b> и история решений — то, что не заменяет следующая LLM<br>💡 Контекст клиента вместо коробочной обёртки</div>
+    </div>
+    <div class="crit">
+      <div class="k" style="color:#ffa657;">K5 · B2A / A2A</div>
+      <div class="name">Машиночитаемые оферты, протоколы A2A/MCP, автономный биллинг</div>
+      <div class="th">0–3 <small>MVP / Target</small></div>
+      <div class="ex">💡 <b>Мосбиржа</b>: MCP-коннектор для ИИ-агентов<br>💡 <b>GigaNetwork</b>: агенты компаний заключают сделки напрямую<br>💡 <b>«ФосАгро» × Pharcos</b>: первая трансграничная агентская сделка</div>
+    </div>
+    <div class="crit">
+      <div class="k" style="color:#79c0ff;">K6 · Zero-UI / Native Channel</div>
+      <div class="name">Встроен в привычный канал (мессенджер, почта, голос, корп. чат) без дашборда</div>
+      <div class="th">0–3 <small>MVP / Target</small></div>
+      <div class="ex">💡 <b>Т-Банк «Секретарь Олег»</b>: звонок без отдельного UI<br>💡 <b>Голосовой робот Наносемантики</b>: работает в телефонии<br>💡 <i>Инфраструктурным B2A-идеям низкий K6 не занижает вердикт</i></div>
+    </div>
+    <div class="crit">
+      <div class="k" style="color:#d2a8ff;">K7 · Идентичность и KYA</div>
+      <div class="name">Подтверждённая идентичность агента (KYA) и делегирование прав (МЧД, OAuth)</div>
+      <div class="th">0–3 <small>MVP / Target</small></div>
+      <div class="ex">💡 <b>AP2</b>: подписанный мандат<br>💡 <b>МЧД / OAuth</b> с гранулярными правами для действий от имени клиента</div>
+    </div>
+    <div class="crit">
+      <div class="k" style="color:#ff7b72;">K8 · Управляемость и аудит</div>
+      <div class="name">Мандат с лимитами, лог траектории, стоп-краны, эскалация, откат, страховка</div>
+      <div class="th">0–3 <small>MVP / Target</small></div>
+      <div class="ex">💡 <b>ЦБ РФ</b>: двойной контроль лимитов<br>💡 <b>AWS / Ramp / Cross River</b>: подписанные мандаты и аудит<br>💡 <b>Cyera</b>: безопасность агентов</div>
     </div>
   </div>
 
   <div class="item" style="max-width:900px;margin:16px auto;padding:22px 30px;">
-    <div style="font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px;">Что изменилось в оценке после новостей</div>
+      <div class="item" style="max-width:900px;margin:16px auto;padding:22px 30px;">
+    <div style="font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px;">Что изменилось в v4.0 (22.12.2026)</div>
     <div style="font-size:13px;line-height:1.75;color:var(--text-dim);">
-      <div style="margin-bottom:7px;">• <b style="color:var(--text);">Автономия измеряется сделками, а не демо.</b> Ориентир 2026 — 55% корпоративных кредитных сделок Сбера без человека; порог ≥80% остаётся целевым.</div>
-      <div style="margin-bottom:7px;">• <b style="color:var(--text);">К «машинной верифицируемости» добавился MCP.</b> Наличие MCP-коннектора и машиночитаемых инструментов — практический признак того, что агент может действовать, а не только советовать.</div>
-      <div style="margin-bottom:7px;">• <b style="color:var(--text);">Доверие ужесточилось: мандат + двойной контроль.</b> Эксперимент ЦБ показал выход агентов за лимиты; в платежах стандартом становятся подписанные мандаты, лимиты трат и аудит траектории.</div>
-      <div style="margin-bottom:7px;">• <b style="color:var(--text);">Безопасность самого агента — новый обязательный пункт.</b> Атаки на coding-агентов через Agents.md/CLAUDE.md и версионный контроль требуют проверять, как защищены инструменты и навыки агента.</div>
-      <div><b style="color:var(--text);">Вывод:</b> идея проходит ворота, если за ней стоят не только модель и API, но и мандат, аудит, лимиты и защита контура агента.</div>
+      <div style="margin-bottom:7px;">• <b style="color:var(--text);">8 критериев вместо 4.</b> Добавлены K4 (контекст и граф действий), K5 (B2A/A2A), K6 (Zero-UI), K7 (идентичность и KYA), K8 (управляемость, аудит, откат).</div>
+      <div style="margin-bottom:7px;">• <b style="color:var(--text);">Две оценки по каждому критерию:</b> MVP (первые 3–6 мес) и Target (через 1.5–2 года); шкала 0–3; максимум 24.</div>
+      <div style="margin-bottom:7px;">• <b style="color:var(--text);">Вердикт по Target:</b> 20–24 — эталонный агент; 16–19 — сильный коммерческий агент; 12–15 — пограничная зона; 0–11 — классический SaaS / обёртка.</div>
+      <div style="margin-bottom:7px;">• <b style="color:var(--text);">Запрет на галлюцинации:</b> неизвестные детали не обнуляют Target — оценивается потенциал ниши и что нужно внедрить.</div>
+      <div style="margin-bottom:7px;">• <b style="color:var(--text);">Калибровка K5/K6:</b> B2A-инфраструктуре низкий K6 не занижает итог; клиентским идеям K5 — потенциал приёма заказов от агентов клиентов.</div>
+      <div><b style="color:var(--text);">Вывод:</b> идея проходит ворота, если за ней стоят не только модель и API, но и мандат, аудит, лимиты, идентичность агента и защита контура.</div>
     </div>
   </div>
 
   <div class="item" style="max-width:900px;margin:16px auto;padding:22px 30px;">
     <div style="font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px;">Как это проверяется</div>
     <div style="font-size:13px;line-height:1.75;color:var(--text-dim);">
-      <div style="margin-bottom:7px;">• 4 критерия × 0–3 балла = <b style="color:var(--text);">12</b>. Пороги 70/80/85 — калибровочные эвристики, их проверяют на своих данных.</div>
-      <div style="margin-bottom:7px;">• Каждый критерий доказан <b style="color:var(--text);">≥10 авторитетными источниками</b> (T1/T2). Полный список со статусами — на странице критериев.</div>
-      <div style="margin-bottom:7px;">• <b style="color:var(--text);">Data Moat</b> — отдельный флаг, в 12 баллов не входит.</div>
-      <div><a href="agentic-economy-criteria.html" style="color:#58a6ff;">Критерии и доказательная база →</a></div>
+      <div style="margin-bottom:7px;">• 8 критериев × 0–3 балла = <b style="color:var(--text);">24</b> — отдельно для MVP и Target. Вердикт — по Target.</div>
+      <div style="margin-bottom:7px;">• Шкала: 0 — нет/не применимо · 1 — базовый (копайлот, подписка) · 2 — продвинутый полуавтомат (HITL, гибрид) · 3 — эталон агентной экономики.</div>
+      <div style="margin-bottom:7px;">• <b style="color:var(--text);">K4</b> (Context &amp; Workflow Moat) — теперь полноценный критерий, а не отдельный флаг.</div>
+      <div><a href="agentic-economy-criteria.html" style="color:#58a6ff;">Критерии и шкала v4.0 →</a></div>
     </div>
   </div>
 
   <div class="footer">
-    🔥 Феникс · Требования к бизнес-идее · Декабрь 2026 · обновлено 18.12.2026 · <a href="https://nasledstvo2026.github.io/Phoenix/">nasledstvo2026.github.io/Phoenix</a>
+    🔥 Феникс · Требования к бизнес-идее · Декабрь 2026 · обновлено 22.12.2026 · v4.0 · <a href="https://nasledstvo2026.github.io/Phoenix/">nasledstvo2026.github.io/Phoenix</a>
   </div>
+</div>
 </div>
 </body>
 </html>

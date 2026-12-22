@@ -43,20 +43,24 @@
         <span style="font-size:16px;font-weight:700;color:var(--text);">Загрузка методологии</span>
       </div>
       <div style="font-size:14.5px;line-height:1.65;color:var(--text-dim);">
-        Верификатор читает скилл <b style="color:var(--text);">agentic-idea-verifier</b> — 4 главных критерия, целевые пороги, шкала 0–3, максимум 12 баллов.
+        Верификатор читает скилл <b style="color:var(--text);">agentic-idea-verifier</b> v4.0 — 8 критериев агентной экономики, две оценки (MVP и Target), шкала 0–3, максимум 24 балла, JSON-вывод.
       </div>
     </div>
 
     <div class="item" style="padding:24px 30px;">
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
         <span style="flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#58a6ff,#bc8cff);color:#0a0e14;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;">4</span>
-        <span style="font-size:16px;font-weight:700;color:var(--text);">Оценка по 4 критериям</span>
+        <span style="font-size:16px;font-weight:700;color:var(--text);">Оценка по 8 критериям</span>
       </div>
       <div style="font-size:14.5px;line-height:1.8;color:var(--text-dim);">
-        1. Автономия: агент сам выбирает шаг — <b style="color:var(--text);">≥ 70%</b> решений, <b style="color:var(--text);">≥ 80%</b> сделок без человека<br>
-        2. Машинная верифицируемость: API и объективная приёмка — <b style="color:var(--text);">≥ 85%</b> этапов<br>
-        3. Результатная экономика: плата за результат — <b style="color:var(--text);">≥ 80%</b> выручки<br>
-        4. Доверие и ответственность: мандат, аудит, откат, ответчик
+        К1. Автономия и когнитивное исполнение: закрывает работу end-to-end, сам планирует шаги и обрабатывает ошибки<br>
+        К2. Верифицируемость и универсальность среды: объективная приёмка, API + Browser/Computer Use<br>
+        К3. Экономика результата и контроль вычислений: оплата за результат/ACU, test-time compute, якорь — ФОТ<br>
+        К4. Защищаемость через контекст и граф действий: закрытые данные клиента, история решений<br>
+        К5. B2A-совместимость: A2A/MCP, машиночитаемые оферты, автономный биллинг<br>
+        К6. Бесшовность канала: мессенджеры, почта, голос, корп. чат — без лишнего UI<br>
+        К7. Идентичность и делегирование: KYA, МЧД, OAuth с гранулярными правами<br>
+        К8. Управляемость, аудит и обратимость: мандат с лимитами, лог, стоп-краны, откат, страховка
       </div>
     </div>
 
@@ -66,11 +70,12 @@
         <span style="font-size:16px;font-weight:700;color:var(--text);">Вердикт</span>
       </div>
       <div style="font-size:14.5px;line-height:1.7;color:var(--text-dim);">
-        Итоговый балл <b style="color:var(--text);">X / 12</b> →
-        <b style="color:var(--green);">Agentic Native (10–12)</b> ·
-        <b style="color:var(--yellow);">Transitional Copilot (6–9)</b> ·
-        <b style="color:var(--red);">Legacy Software (0–5)</b>.
-        Плюс оценка по каждому критерию, ключевой риск и точка роста (pivot).
+        Итоговый балл по Target <b style="color:var(--text);">X / 24</b> →
+        <b style="color:var(--green);">Эталонный агент (20–24)</b> ·
+        <b style="color:#7ee787;">Сильный коммерческий агент (16–19)</b> ·
+        <b style="color:var(--yellow);">Пограничная зона (12–15)</b> ·
+        <b style="color:var(--red);">Классический SaaS / обёртка (0–11)</b>.
+        MVP (0–24) показывается отдельно; плюс JSON: оценки по каждому критерию, anti-thesis и минимум 3 actionable_upgrades.
       </div>
     </div>
 
@@ -87,7 +92,7 @@
   </div>
 
   <div class="footer">
-    🔥 Феникс · Механика работы верификатора · Ноябрь 2026 · <a href="https://nasledstvo2026.github.io/Phoenix/">nasledstvo2026.github.io/Phoenix</a>
+    🔥 Феникс · Механика работы верификатора · Декабрь 2026 · v4.0 · <a href="https://nasledstvo2026.github.io/Phoenix/">nasledstvo2026.github.io/Phoenix</a>
   </div>
 </div>
 </body>
